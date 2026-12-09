@@ -15,6 +15,7 @@ import {
   HelpCircle
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { apiUrl } from '../utils/api';
 
 export const ContributionPage = () => {
   const { user, isAuthenticated } = useAuth();
@@ -71,7 +72,7 @@ export const ContributionPage = () => {
     setSubmitting(true);
 
     try {
-      const response = await fetch('/api/feedback/contribution', {
+      const response = await fetch(apiUrl('/api/feedback/contribution'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

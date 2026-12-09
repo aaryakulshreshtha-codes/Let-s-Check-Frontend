@@ -25,6 +25,7 @@ import {
 import { useAccessibility } from '../context/AccessibilityContext';
 import { useAuth } from '../context/AuthContext';
 import { ResultsSkeleton } from '../components/SkeletonLoader';
+import { apiUrl } from '../utils/api';
 
 export const ResultsPage = () => {
   const { id } = useParams();
@@ -70,7 +71,7 @@ export const ResultsPage = () => {
       }
 
       try {
-        const res = await fetch(`/api/analysis/${id}`);
+        const res = await fetch(apiUrl(`/api/analysis/${id}`));
         if (res.ok) {
           const json = await res.json();
           setReport(json.data || json);
